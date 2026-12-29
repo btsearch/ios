@@ -358,7 +358,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = "1.0.0-rc.3";
+				MARKETING_VERSION = "1.0.0-rc.4";
 				PRODUCT_BUNDLE_IDENTIFIER = dev.ririxi.btsearch;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -396,7 +396,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = "1.0.0-rc.3";
+				MARKETING_VERSION = "1.0.0-rc.4";
 				PRODUCT_BUNDLE_IDENTIFIER = dev.ririxi.btsearch;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -417,7 +417,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 2WS2R6UC5N;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = "1.0.0-rc.3";
+				MARKETING_VERSION = "1.0.0-rc.4";
 				PRODUCT_BUNDLE_IDENTIFIER = dev.ririxi.btsearch.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -437,7 +437,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 2WS2R6UC5N;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = "1.0.0-rc.3";
+				MARKETING_VERSION = "1.0.0-rc.4";
 				PRODUCT_BUNDLE_IDENTIFIER = dev.ririxi.btsearch.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

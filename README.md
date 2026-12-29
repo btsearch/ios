@@ -10,9 +10,9 @@
   <a href="https://btsearch.pl">btsearch.pl</a>
 </p>
 
-towerbird is an iPhone and iPad app that shows mobile network cells, sectors and base stations on a map. It shows which mobile network operates in a given area, on which frequency bands and in which direction the antennas are pointed.
+**towerbird** is an iPhone and iPad app that shows mobile network cells, sectors and base stations on a map. It shows which mobile network operates in a given area, on which frequency bands and in which direction the antennas are pointed.
 
-On iOS 26 and later, towerbird features Liquid Glass design.
+On iOS 26 and later, **towerbird** features Liquid Glass design.
 
 <table>
   <tr>
@@ -67,7 +67,7 @@ Both apps show base stations and details on a map. Only [Android app](https://gi
 
 ## Something doesn't work?
 
-Please [open an issue](https://github.com/btsearch/ios/issues). Please include:
+Please [open an issue](https://github.com/btsearch/ios/issues) and include:
 
 - model of your phone and iOS version
 - version of towerbird
