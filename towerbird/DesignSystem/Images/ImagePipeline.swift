@@ -45,6 +45,7 @@ actor ImagePipeline {
 
     private static let session: URLSession = {
         let configuration = URLSessionConfiguration.default
+        configuration.httpAdditionalHeaders = ["User-Agent": APIClient.userAgent]
         configuration.urlCache = URLCache(memoryCapacity: 16 * 1024 * 1024, diskCapacity: 256 * 1024 * 1024)
         configuration.requestCachePolicy = .returnCacheDataElseLoad
         return URLSession(configuration: configuration)

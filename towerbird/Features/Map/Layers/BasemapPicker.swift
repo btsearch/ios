@@ -7,6 +7,7 @@ struct BasemapPicker: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.mapSheetMetrics) private var metrics
     @State private var previews: [MapBasemap: UIImage] = [:]
+    @State private var sideBars: CGFloat = 0
     @ScaledMetric(relativeTo: .caption) private var narrowestColumn: CGFloat = 80
 
     private static let previewMeters: CLLocationDistance = 1800
@@ -30,6 +31,7 @@ struct BasemapPicker: View {
     private var styles: some View {
         let styles = AppSettings.MapStyle.allCases
         let narrowest = narrowestColumn
+        let sideBars = sideBars
         // Read here, because the row's closures can miss cached previews that arrive at once
         let previews = previews
         return ScrollViewReader { row in
@@ -40,13 +42,17 @@ struct BasemapPicker: View {
                             settings.mapStyle = style
                         }
                         .containerRelativeFrame(.horizontal) { width, _ in
-                            BasemapColumns.width(in: width, narrowest: narrowest, count: styles.count)
+                            BasemapColumns.width(in: width - sideBars, narrowest: narrowest, count: styles.count)
                         }
                     }
                 }
                 .padding(.horizontal, BasemapColumns.margin)
             }
             .scrollIndicators(.hidden)
+            .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.leading + $0.safeAreaInsets.trailing } action: { self.sideBars = $0 }
+            // Keeps the pictures and their taps out from under the buttons on the side of a folded Duo
+            .clipped()
+            .contentShape(.rect)
             .onAppear { row.scrollTo(settings.mapStyle.id, anchor: .center) }
             .onChange(of: settings.mapStyle) { _, style in
                 withAnimation(.snappy) { row.scrollTo(style.id) }

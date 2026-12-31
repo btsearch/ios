@@ -2,46 +2,42 @@ import SwiftUI
 
 struct AboutView: View {
     @Environment(AppModel.self) private var app
+    @ScaledMetric private var iconWidth: CGFloat = 28
 
     var body: some View {
-        Form {
-            Section {
-                VStack(spacing: 10) {
-                    AppMark(size: 76)
-                    Text(verbatim: "BTSearch")
-                        .font(.title2.bold())
-                    Text(Bundle.main.versionTitle)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
-                .listRowBackground(Color.clear)
+        WordmarkPage(spansWindow: app.window.hasBarsOnTop) {
+            Text(Bundle.main.versionTitle)
+                .opacity(0.84)
+                .padding(.top, 14)
+        } content: {
+            VStack(spacing: 0) {
+                linkRow(app.server.webURL, systemImage: "safari") { Text(verbatim: app.server.host) }
+                Divider().padding(.leading, 16)
+                linkRow(app.server.contactPage, systemImage: "envelope") { Text("Contact") }
+                Divider().padding(.leading, 16)
+                linkRow(URL(string: "https://github.com/btsearch/ios")!, systemImage: "chevron.left.forwardslash.chevron.right") { Text("Source Code") }
             }
-
-            Section {
-                Link(destination: app.server.webURL) {
-                    ExternalLinkLabel {
-                        Label {
-                            Text(verbatim: app.server.host)
-                        } icon: {
-                            Image(systemName: "safari")
-                        }
-                    }
-                }
-                Link(destination: app.server.contactPage) {
-                    ExternalLinkLabel {
-                        Label("Contact", systemImage: "envelope")
-                    }
-                }
-                Link(destination: URL(string: "https://github.com/btsearch/btsearch")!) {
-                    ExternalLinkLabel {
-                        Label("Source Code", systemImage: "chevron.left.forwardslash.chevron.right")
-                    }
-                }
-            }
+            .modifier(CardBackground(surface: .grouped))
+            .clipShape(.card)
+            .padding(.horizontal, 16)
         }
         .navigationTitle("About")
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func linkRow(_ url: URL, systemImage: String, title: () -> Text) -> some View {
+        Link(destination: url) {
+            ExternalLinkLabel {
+                Label(title: title) {
+                    Image(systemName: systemImage)
+                        .frame(width: iconWidth)
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 6)
+            .frame(minHeight: 56)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.cardRow)
     }
 }

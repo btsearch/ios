@@ -8,8 +8,6 @@ struct MapTileFailure: Sendable {
 }
 
 enum MapNetwork {
-    static let userAgent = "\(APIClient.userAgent) (+\(Server.official.webURL.absoluteString))"
-
     private static let delegate = NetworkDelegate()
 
     static let ownTiles = OwnTilesAuthorization()
@@ -45,7 +43,7 @@ enum MapNetwork {
 
 private final class NetworkDelegate: NSObject, MLNNetworkConfigurationDelegate, Sendable {
     func willSend(_ request: NSMutableURLRequest) -> NSMutableURLRequest {
-        request.setValue(MapNetwork.userAgent, forHTTPHeaderField: "User-Agent")
+        request.setValue(APIClient.userAgent, forHTTPHeaderField: "User-Agent")
         if let url = request.url, let authorization = MapNetwork.ownTiles.authorize(url) {
             request.setValue(authorization, forHTTPHeaderField: "Authorization")
         }

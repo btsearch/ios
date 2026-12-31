@@ -72,12 +72,24 @@ struct PageStackView<Root: View>: View {
     @Bindable var pages: PageStack
     @ViewBuilder let root: () -> Root
 
+    @Environment(AppModel.self) private var app
+
+    // Before iOS 26 only the stack can color the back button
+    private var hasWhiteBackButton: Bool {
+        if #available(iOS 26, *) { return false }
+        return pages.path.last == .settings(.about) && app.window.hasBarsOnTop
+    }
+
+    private var pageTint: Color? { hasWhiteBackButton ? .accentColor : nil }
+
     var body: some View {
         NavigationStack(path: $pages.path) {
             root()
                 .sidePanelPage()
-                .navigationDestination(for: AppRoute.self) { AppRoutePage(route: $0).sidePanelPage() }
+                .tint(pageTint)
+                .navigationDestination(for: AppRoute.self) { AppRoutePage(route: $0).sidePanelPage().tint(pageTint) }
         }
+        .tint(hasWhiteBackButton ? .white : nil)
         .environment(\.pageStates, pages.states)
     }
 }

@@ -190,5 +190,5 @@ actor APIClient {
         return languages.enumerated().map { index, tag in index == 0 ? tag : "\(tag);q=\(String(format: "%.1f", 1 - Double(index) * 0.2))" }.joined(separator: ", ")
     }()
 
-    static let userAgent = "BTSearch-iOS/\(Bundle.main.versionAndBuild)"
+    static let userAgent = "towerbird/\(Bundle.main.version) (iOS; +https://towerbird.app)"
 }

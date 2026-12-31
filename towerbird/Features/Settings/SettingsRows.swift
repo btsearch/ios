@@ -29,7 +29,7 @@ struct PreferenceRows: View {
                     SettingsRow("Language", systemImage: "globe", color: .blue, value: Self.currentLanguage)
                 }
             }
-            .accessibilityHint("Opens BTSearch in the Settings app.")
+            .accessibilityHint("Opens towerbird in the Settings app.")
         }
     }
 

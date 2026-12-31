@@ -8,13 +8,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "BTSearch"
+            "value" : "towerbird"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BTSearch"
+            "value" : "towerbird"
           }
         }
       }
@@ -26,7 +26,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "BTSearch"
+            "value" : "towerbird"
           }
         }
       }
@@ -38,13 +38,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "BTSearch uses the camera to take photos of base stations for your submissions."
+            "value" : "towerbird uses the camera to take photos of base stations for your submissions."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BTSearch używa aparatu, aby robić zdjęcia stacji bazowych do Twoich zgłoszeń."
+            "value" : "towerbird używa aparatu, aby robić zdjęcia stacji bazowych do Twoich zgłoszeń."
           }
         }
       }
@@ -56,13 +56,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "BTSearch uses your location to show nearby base stations, how far away they are and the terrain between you and a station."
+            "value" : "towerbird uses your location to show nearby base stations, how far away they are and the terrain between you and a station."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BTSearch używa Twojej lokalizacji, aby pokazać pobliskie stacje bazowe, odległość do nich oraz ukształtowanie terenu między Tobą a stacją."
+            "value" : "towerbird używa Twojej lokalizacji, aby pokazać pobliskie stacje bazowe, odległość do nich oraz ukształtowanie terenu między Tobą a stacją."
           }
         }
       }

@@ -10232,16 +10232,6 @@
         }
       }
     },
-    "Opens BTSearch in the Settings app." : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otwiera BTSearch w aplikacji Ustawienia."
-          }
-        }
-      }
-    },
     "Opens filters." : {
       "localizations" : {
         "pl" : {
@@ -10288,6 +10278,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otwiera stację."
+          }
+        }
+      }
+    },
+    "Opens towerbird in the Settings app." : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwiera towerbird w aplikacji Ustawienia."
           }
         }
       }

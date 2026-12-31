@@ -34,6 +34,8 @@ final class WindowLayoutKeeper {
     private(set) var fold: CGRect?
     private(set) var camera: CGRect?
 
+    var hasBarsOnTop: Bool { layout == .narrow && barsEdge == nil }
+
     @ObservationIgnored private var shape = WindowShape()
     @ObservationIgnored private var settling: Task<Void, Never>?
     @ObservationIgnored private let settleDelay: Duration

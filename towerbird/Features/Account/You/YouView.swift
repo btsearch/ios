@@ -12,25 +12,48 @@ struct YouView: View {
     }
 
     var body: some View {
+        Group {
+            if showsGuestPage {
+                GuestYouPage()
+            } else {
+                list
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            if !app.auth.isSignedIn, isListColumn, app.you.pages.picked != nil { GuestSignInBar() }
+        }
+        .navigationTitle("You")
+        .navigationBarTitleDisplayMode(showsGuestPage ? .inline : .automatic)
+        .toolbar {
+            if !isListColumn {
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink(route: .settings(.settings)) {
+                        Label("Settings", systemImage: "gearshape")
+                    }
+                    .tint(showsGuestPage && app.window.hasBarsOnTop ? .white : nil)
+                }
+            }
+        }
+        .task(id: app.auth.isSignedIn) {
+            if app.auth.isSignedIn, app.auth.me == nil, !app.auth.isSigningIn { await app.auth.refreshMe() }
+        }
+        .task(id: app.auth.me?.username) { await loadStats() }
+    }
+
+    private var showsGuestPage: Bool { !app.auth.isSignedIn && !isListColumn }
+
+    private var list: some View {
         PickList(pages: app.you.pages) {
             if let announcement = app.catalog.settings?.announcement {
                 AnnouncementSection(announcement, server: app.server)
             }
 
-            if app.auth.isSignedIn || !isListColumn {
-                Section {
-                    if app.auth.isSignedIn {
-                        PickLink(route: profileRoute, idleBackground: wash) { profileCard }
-                            .listRowBackground(wash)
-                    } else {
-                        GuestWelcomeContent(reason: .invitation)
-                            .padding(.vertical, 12)
-                            .listRowBackground(Color.clear)
-                    }
-                }
-            }
-
             if app.auth.isSignedIn {
+                Section {
+                    PickLink(route: profileRoute, idleBackground: wash) { profileCard }
+                        .listRowBackground(wash)
+                }
+
                 Section {
                     PickLink(route: .you(.notifications)) {
                         SettingsLabel("Notifications", systemImage: "bell.badge.fill", color: .red)
@@ -58,24 +81,6 @@ struct YouView: View {
             }
         }
         .modifier(YouListStyle(isColumn: isListColumn))
-        .safeAreaInset(edge: .bottom) {
-            if !app.auth.isSignedIn, !isListColumn || app.you.pages.picked != nil { GuestSignInBar() }
-        }
-        .navigationTitle("You")
-        .navigationBarTitleDisplayMode(app.auth.isSignedIn || isListColumn ? .automatic : .inline)
-        .toolbar {
-            if !isListColumn {
-                ToolbarItem(placement: .topBarTrailing) {
-                    NavigationLink(route: .settings(.settings)) {
-                        Label("Settings", systemImage: "gearshape")
-                    }
-                }
-            }
-        }
-        .task(id: app.auth.isSignedIn) {
-            if app.auth.isSignedIn, app.auth.me == nil, !app.auth.isSigningIn { await app.auth.refreshMe() }
-        }
-        .task(id: app.auth.me?.username) { await loadStats() }
     }
 
     private var profileRoute: AppRoute {

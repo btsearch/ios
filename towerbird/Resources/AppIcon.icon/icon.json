@@ -2,13 +2,13 @@
   "fill-specializations" : [
     {
       "value" : {
-        "solid" : "srgb:1.00000,1.00000,1.00000,1.00000"
+        "solid" : "srgb:0.00000,0.30980,0.43137,1.00000"
       }
     },
     {
       "appearance" : "dark",
       "value" : {
-        "solid" : "srgb:0.00000,0.00000,0.00000,1.00000"
+        "solid" : "srgb:0.04314,0.16471,0.22745,1.00000"
       }
     }
   ],
@@ -19,13 +19,13 @@
           "fill-specializations" : [
             {
               "value" : {
-                "solid" : "srgb:0.00000,0.00000,0.00000,1.00000"
+                "solid" : "srgb:1.00000,0.85098,0.54118,1.00000"
               }
             },
             {
               "appearance" : "dark",
               "value" : {
-                "solid" : "srgb:1.00000,1.00000,1.00000,1.00000"
+                "solid" : "srgb:1.00000,0.85098,0.54118,1.00000"
               }
             },
             {
@@ -36,17 +36,41 @@
             }
           ],
           "glass" : true,
-          "image-name" : "tower.svg",
-          "name" : "tower"
+          "image-name" : "beak.svg",
+          "name" : "beak"
+        },
+        {
+          "fill-specializations" : [
+            {
+              "value" : {
+                "solid" : "srgb:1.00000,0.60784,0.18431,1.00000"
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "srgb:1.00000,0.60784,0.18431,1.00000"
+              }
+            },
+            {
+              "appearance" : "tinted",
+              "value" : {
+                "solid" : "srgb:1.00000,1.00000,1.00000,1.00000"
+              }
+            }
+          ],
+          "glass" : true,
+          "image-name" : "bird.svg",
+          "name" : "bird"
         }
       ],
-      "name" : "Tower",
+      "name" : "Bird",
       "shadow" : {
         "kind" : "neutral",
         "opacity" : 0.5
       },
       "translucency" : {
-        "enabled" : true,
+        "enabled" : false,
         "value" : 0.3
       }
     },
@@ -56,13 +80,13 @@
           "fill-specializations" : [
             {
               "value" : {
-                "solid" : "srgb:0.00000,0.00000,0.00000,1.00000"
+                "solid" : "srgb:1.00000,1.00000,1.00000,1.00000"
               }
             },
             {
               "appearance" : "dark",
               "value" : {
-                "solid" : "srgb:1.00000,1.00000,1.00000,1.00000"
+                "solid" : "srgb:0.90196,0.95294,0.98039,1.00000"
               }
             },
             {
@@ -73,17 +97,17 @@
             }
           ],
           "glass" : true,
-          "image-name" : "waves.svg",
-          "name" : "waves"
+          "image-name" : "bars.svg",
+          "name" : "bars"
         }
       ],
-      "name" : "Waves",
+      "name" : "Bars",
       "shadow" : {
         "kind" : "neutral",
         "opacity" : 0.5
       },
       "translucency" : {
-        "enabled" : true,
+        "enabled" : false,
         "value" : 0.3
       }
     }

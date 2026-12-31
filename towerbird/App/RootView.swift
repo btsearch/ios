@@ -42,7 +42,9 @@ struct RootView: View {
                     if app.auth.isSignedIn {
                         NothingPicked(title: "Nothing Picked", systemImage: "person.crop.circle", hint: "Pick an item on the left.")
                     } else {
-                        GuestWelcome(reason: .invitation)
+                        GuestYouPage()
+                            .navigationTitle("You")
+                            .navigationBarTitleDisplayMode(.inline)
                     }
                 }
             } label: {
@@ -76,7 +78,7 @@ struct RootView: View {
                 if app.catalog.settings?.isMaintenanceMode == true {
                     maintenance
                 } else if !app.auth.isSignedIn, app.catalog.settings?.isSignInRequired == true || app.mapStore.isRefusedToGuests {
-                    GuestWelcome(reason: .required)
+                    GuestWelcome()
                 }
             }
         }

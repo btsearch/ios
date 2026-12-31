@@ -113,7 +113,7 @@ struct MapControls: View {
                 .contentTransition(.symbolEffect(.replace))
         }
         .accessibilityLabel(title)
-        .accessibilityHint(isDenied ? Text("Opens BTSearch in the Settings app.") : Text(""))
+        .accessibilityHint(isDenied ? Text("Opens towerbird in the Settings app.") : Text(""))
         .accessibilityAddTraits(isFollowing ? .isSelected : [])
     }
 }

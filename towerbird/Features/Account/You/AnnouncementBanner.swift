@@ -23,6 +23,18 @@ struct AnnouncementSection: View {
     }
 }
 
+struct AnnouncementCard: View {
+    let announcement: SiteSettings.Announcement
+    let server: Server
+
+    var body: some View {
+        AnnouncementSection(announcement, server: server)
+            .padding(16)
+            .background(announcement.kind.tint.opacity(0.12), in: .card)
+            .background(Color(uiColor: .secondarySystemGroupedBackground), in: .card)
+    }
+}
+
 private extension SiteSettings.Announcement.Kind {
     var tint: Color {
         switch self {

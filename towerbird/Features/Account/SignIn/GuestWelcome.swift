@@ -1,39 +1,22 @@
 import SwiftUI
 
 struct GuestWelcome: View {
-    let reason: GuestWelcomeContent.Reason
+    static let readableWidth: CGFloat = 520
 
     var body: some View {
         ScrollView {
-            GuestWelcomeContent(reason: reason)
-                .padding(.horizontal, 24)
-                .padding(.vertical, 32)
+            VStack(spacing: 32) {
+                hero
+                GuestBenefits()
+            }
+            .frame(maxWidth: Self.readableWidth)
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 24)
+            .padding(.vertical, 32)
         }
         .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .bottom) { GuestSignInBar() }
         .background(Color(uiColor: .systemGroupedBackground))
-    }
-}
-
-struct GuestWelcomeContent: View {
-    enum Reason {
-        case invitation
-        case required
-    }
-
-    let reason: Reason
-
-    @Environment(AppModel.self) private var app
-
-    fileprivate static let readableWidth: CGFloat = 520
-
-    var body: some View {
-        VStack(spacing: 32) {
-            hero
-            benefits
-        }
-        .frame(maxWidth: Self.readableWidth)
-        .frame(maxWidth: .infinity)
     }
 
     private var hero: some View {
@@ -41,33 +24,33 @@ struct GuestWelcomeContent: View {
             AppMark(size: 80)
                 .accessibilityHidden(true)
             VStack(spacing: 8) {
-                Group {
-                    switch reason {
-                    case .invitation: Text("Do more with an account")
-                    case .required: Text("Sign in to continue")
-                    }
-                }
-                .font(.title.bold())
-                .accessibilityAddTraits(.isHeader)
-                Group {
-                    switch reason {
-                    case .invitation:
-                        if app.offers(.submissions) {
-                            Text("Sign in to submit and watch stations")
-                        } else {
-                            Text("Sign in to watch stations")
-                        }
-                    case .required: Text("This page is only for signed-in users")
-                    }
-                }
-                .font(.body)
-                .foregroundStyle(.secondary)
+                Text("Sign in to continue")
+                    .font(.title.bold())
+                    .accessibilityAddTraits(.isHeader)
+                Text("This page is only for signed-in users")
+                    .foregroundStyle(.secondary)
             }
             .multilineTextAlignment(.center)
         }
     }
+}
 
-    private var benefits: some View {
+struct GuestInvitation: View {
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        if app.offers(.submissions) {
+            Text("Sign in to submit and watch stations")
+        } else {
+            Text("Sign in to watch stations")
+        }
+    }
+}
+
+struct GuestBenefits: View {
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
         VStack(alignment: .leading, spacing: 22) {
             if app.offers(.lists) {
                 BenefitRow("Lists", detail: "Group stations and microwave links, share them and watch their changes.", systemImage: "list.star")
@@ -116,7 +99,7 @@ struct GuestSignInBar: View {
             .foregroundStyle(.secondary)
             .multilineTextAlignment(.center)
         }
-        .frame(maxWidth: GuestWelcomeContent.readableWidth)
+        .frame(maxWidth: GuestWelcome.readableWidth)
         .padding(.horizontal, 24)
         .padding(.top, 14)
         .padding(.bottom, 10)
