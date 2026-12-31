@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/banner-dark.webp">
-    <img src=".github/readme/banner-light.webp" alt="towerbird: base stations around you, on iPhone and iPad">
-  </picture>
+  <img src=".github/readme/banner.webp" alt="towerbird: base stations around you, on iPhone and iPad">
 </p>
 
 <p align="center">
